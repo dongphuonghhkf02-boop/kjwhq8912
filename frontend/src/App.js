@@ -75,6 +75,7 @@ import AdminInfoPage from './pages/admin/AdminInfoPage';
 import RingostatAdminPage from './pages/admin/RingostatAdminPage'; // FROZEN — UI-скрыт, оставлен в коде
 import NotificationsHubPage from './pages/admin/NotificationsHubPage';
 import WishlistDealsAdminPage from './pages/admin/WishlistDealsAdminPage';
+import CarsAdminPage from './pages/admin/CarsAdminPage';
 
 // Cabinet — оставляем только фавориты, сравнение, расшаренное, профиль, уведомления, dashboard
 import {
@@ -324,21 +325,25 @@ function App() {
                         {/* Calculator */}
                         <Route path="calculator" element={<CalculatorAdmin />} />
 
-                        {/* Wishlist Deals — «Подборка недели» (главная страница сайта) */}
-                        <Route path="wishlist-deals" element={<WishlistDealsAdminPage />} />
+                        {/* Cars (BIBI 2026-06 pivot) — admin-curated catalog */}
+                        <Route path="cars" element={<CarsAdminPage />} />
 
-                        {/* VIN parsers (оставлены) */}
-                        <Route path="proxy-settings" element={<ProxySettings />} />
-                        <Route path="parser" element={<ParserControl />} />
-                        <Route path="parsers" element={<Navigate to="/admin/parser?tab=ingestion" replace />} />
-                        <Route path="parser-control-legacy" element={<ParserControl />} />
-                        <Route path="parser/proxies" element={<ProxyManager />} />
-                        <Route path="parser/logs" element={<ParserLogs />} />
-                        <Route path="parser/settings" element={<ParserSettings />} />
-                        <Route path="parser-mesh/test" element={<ParserTestLab />} />
-                        <Route path="parser/chrome-extension" element={<Navigate to="/admin/parser?tab=extension" replace />} />
-                        <Route path="source-health" element={<SourceHealthDashboard />} />
-                        <Route path="vin-engine" element={<VinEngineDashboard />} />
+                        {/* Wishlist Deals — Legacy «Подборка недели». Replaced by /admin/cars. */}
+                        <Route path="wishlist-deals" element={<Navigate to="/admin/cars" replace />} />
+
+                        {/* VIN parsers — FROZEN (Wave 2026-06): UI hidden, routes redirect to dashboard.
+                            Components and backend logic preserved for future unfreezing. */}
+                        <Route path="proxy-settings" element={<Navigate to="/admin" replace />} />
+                        <Route path="parser" element={<Navigate to="/admin" replace />} />
+                        <Route path="parsers" element={<Navigate to="/admin" replace />} />
+                        <Route path="parser-control-legacy" element={<Navigate to="/admin" replace />} />
+                        <Route path="parser/proxies" element={<Navigate to="/admin" replace />} />
+                        <Route path="parser/logs" element={<Navigate to="/admin" replace />} />
+                        <Route path="parser/settings" element={<Navigate to="/admin" replace />} />
+                        <Route path="parser-mesh/test" element={<Navigate to="/admin" replace />} />
+                        <Route path="parser/chrome-extension" element={<Navigate to="/admin" replace />} />
+                        <Route path="source-health" element={<Navigate to="/admin" replace />} />
+                        <Route path="vin-engine" element={<Navigate to="/admin" replace />} />
 
                         {/* Moderation — удалена из навигации (была bid.cars/auction moderation,
                             не та логика, что нужна продукту). Маршруты редиректят на дашборд. */}

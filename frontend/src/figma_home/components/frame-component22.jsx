@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import VinSearchDropdown from "../../components/public/VinSearchDropdown";
+import CarSearchDropdown from "../../components/public/CarSearchDropdown";
 import AnimatedHeading from "../../components/AnimatedHeading";
 import useInView from "../../components/useInView";
 import { useLang } from "../../i18n";
@@ -46,10 +46,10 @@ const FrameComponent22 = ({ className = "" }) => {
         eyebrow: "ИТОГ В ЕВРО",
         line1: "Точная цена",
         line2: "за минуту",
-        subtitle: "Введите VIN или номер лота — мы рассчитаем доставку, таможню и регистрацию.",
+        subtitle: "Расскажите модель — менеджер подберёт варианты и посчитает доставку, таможню и регистрацию под ключ.",
         sourceLabel: "Из Европы",
-        searchPlaceholder: "VIN или номер лота",
-        searchAria: "Поиск по VIN или номеру партии",
+        searchPlaceholder: "Например, Audi A6",
+        searchAria: "Поиск по марке и модели",
         calculate: "Рассчитать",
         allCatalog: "Весь каталог",
         trust1: "Цена под ключ",
@@ -62,10 +62,10 @@ const FrameComponent22 = ({ className = "" }) => {
         eyebrow: "ALL-IN EUR",
         line1: "Exact price",
         line2: "in a minute",
-        subtitle: "Enter a VIN or lot number — we'll work out the transport, customs and registration.",
+        subtitle: "Tell us the model — our manager will pick options and quote turnkey transport, customs and registration.",
         sourceLabel: "From Europe",
-        searchPlaceholder: "VIN or lot number",
-        searchAria: "Search by VIN or lot number",
+        searchPlaceholder: "e.g. Audi A6",
+        searchAria: "Search by make and model",
         calculate: "Calculate",
         allCatalog: "Full catalog",
         trust1: "Turnkey price",
@@ -82,9 +82,9 @@ const FrameComponent22 = ({ className = "" }) => {
       navigate("/calculator");
       return;
     }
-    const clean = v.toUpperCase().replace(/[\s-]/g, "");
-    setOpen(false);
-    navigate(`/vin/${encodeURIComponent(clean)}`);
+    // Keep the dropdown open so the user can pick a curated match or
+    // hit the "contact a manager" CTA.
+    setOpen(true);
   };
 
   const [gridRef, gridInView] = useInView();
@@ -154,7 +154,7 @@ const FrameComponent22 = ({ className = "" }) => {
                   aria-label={T.searchAria}
                   data-testid="welcome-vin-input"
                 />
-                <VinSearchDropdown
+                <CarSearchDropdown
                   query={q}
                   open={open}
                   onClose={() => setOpen(false)}

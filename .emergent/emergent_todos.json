@@ -1,0 +1,34 @@
+[
+  {
+    "content": "Explore current state: CarsAdminPage, App.js routes, Layout.js sidebar, public homepage, header, SingleCarPage",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Wire /admin/cars route + sidebar; hide WishlistDeals & VIN Parser items",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 3a: Create CurratedCarCard + switch FrameComponent21 from wishlist-deals to /api/public/cars",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 3b: Update FrameComponent20 budget chips to 6 new buckets",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 3c: Replace VinSearchDropdown with CarSearchDropdown using /api/public/cars/search + empty-state CTA",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 3d: 'Не нашли' lead form section integrated",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 4: New SingleCarPage Welcome-style with useCarBySlugOrId, hero/specs/gallery/recommendation/CTA/similar",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 7: E2E test via testing_agent_v3",
+    "status": "in_progress"
+  }
+]

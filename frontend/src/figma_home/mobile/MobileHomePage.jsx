@@ -167,7 +167,7 @@ const I18N = {
     calculateCarYourself: 'Calculate a car yourself',
     withPriceGuarantee: 'with a price guarantee',
     fromUsaKorea: 'From Europe',
-    searchByVin: 'Search by VIN or lot number',
+    searchByVin: 'Search e.g. Audi',
     calculate: 'Calculate',
     allCatalogPlus: 'All catalog +',
     // Bracketed bilingual subtitles
@@ -262,7 +262,7 @@ const I18N = {
     calculateCarYourself: 'Рассчитайте автомобиль самостоятельно',
     withPriceGuarantee: 'с гарантированной ценой',
     fromUsaKorea: 'Из Европы',
-    searchByVin: 'Поиск по VIN или номеру партии',
+    searchByVin: 'Например, Audi A6',
     calculate: 'Рассчитать',
     allCatalogPlus: 'Весь каталог +',
     // Bracketed bilingual subtitles

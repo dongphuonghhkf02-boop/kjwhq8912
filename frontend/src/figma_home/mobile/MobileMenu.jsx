@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import VinSearchDropdown from '../../components/public/VinSearchDropdown';
+import CarSearchDropdown from '../../components/public/CarSearchDropdown';
 import { useLang } from '../../i18n';
 
 /**
@@ -194,7 +194,7 @@ export default function MobileMenu({
                 if (vinQuery.trim().length > 0) setVinDropdownOpen(true);
               }}
               autoComplete="off"
-              placeholder={t('searchByVinPlaceholder') || 'Search by VIN or lot number'}
+              placeholder={t('searchByCarPlaceholder') || t('searchByVinPlaceholder') || 'Search e.g. Audi'}
               data-testid="mobile-menu-search"
               className="w-full bg-transparent border border-[#D8D0C6] rounded text-[#17202A] focus:outline-none focus:border-[#162E51]"
               style={{
@@ -211,11 +211,10 @@ export default function MobileMenu({
 
           {/* Live VIN/lot typeahead dropdown — same component used by the
            * desktop public header.  Renders absolutely below the input. */}
-          <VinSearchDropdown
+          <CarSearchDropdown
             query={vinQuery}
             open={vinDropdownOpen}
             onClose={() => setVinDropdownOpen(false)}
-            onSelectQuery={(q) => setVinQuery(q)}
             align="left"
             width="100%"
             variant="dark"

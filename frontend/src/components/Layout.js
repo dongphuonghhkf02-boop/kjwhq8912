@@ -53,8 +53,7 @@ const Layout = () => {
     { path: '/admin', label: 'Панель', keywords: ['dashboard', 'панель'] },
     { path: '/admin/customers', label: 'Клиенты', keywords: ['customers', 'клиенты'] },
     { path: '/admin/calculator', label: 'Калькулятор', keywords: ['calculator', 'калькулятор'] },
-    { path: '/admin/wishlist-deals', label: 'Подборка недели', keywords: ['wishlist', 'deals', 'подборка', 'недели', 'лучшие предложения'] },
-    { path: '/admin/parser', label: 'VIN Parser', keywords: ['parser', 'vin'] },
+    { path: '/admin/cars', label: 'Каталог авто', keywords: ['cars', 'каталог', 'авто', 'подборка'] },
     { path: '/admin/notifications', label: 'Уведомления', keywords: ['notifications', 'уведомления'] },
     { path: '/admin/settings', label: 'Система', keywords: ['settings', 'настройки'] },
   ];
@@ -106,14 +105,9 @@ const Layout = () => {
       item: { path: '/admin/calculator', icon: Percent, label: 'Калькулятор' },
     },
     {
-      id: 'wishlist-deals',
+      id: 'cars',
       type: 'single',
-      item: { path: '/admin/wishlist-deals', icon: Star, label: 'Подборка недели' },
-    },
-    {
-      id: 'parser',
-      type: 'single',
-      item: { path: '/admin/parser', icon: Database, label: 'VIN Parser' },
+      item: { path: '/admin/cars', icon: Star, label: 'Каталог авто' },
     },
     {
       id: 'notifications',

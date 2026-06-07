@@ -5,7 +5,7 @@ import CONTACTS1 from "./c-o-n-t-a-c-t-s1";
 import FrameComponent17 from "./frame-component17";
 import { useCustomerAuth } from "../../pages/public/CustomerAuth";
 import { useLang } from "../../i18n";
-import VinSearchDropdown from "../../components/public/VinSearchDropdown";
+import CarSearchDropdown from "../../components/public/CarSearchDropdown";
 import { useGetInTouch } from "../../components/public/GetInTouchModal";
 import styles from "./header1.module.css";
 
@@ -116,10 +116,11 @@ const Header1 = ({ className = "" }) => {
 
   const handleVinSubmit = (e) => {
     e.preventDefault();
-    const q = (vinQuery || "").trim();
-    if (!q) return;
-    setVinOpen(false);
-    navigate(`/vin/${encodeURIComponent(q)}`);
+    // Submit no longer routes to legacy /vin/<query>. The CarSearchDropdown
+    // handles navigation via the curated /api/public/cars/search endpoint.
+    // If the user hits Enter without picking a suggestion, just open the
+    // panel so they can see the empty-state CTA to talk to a manager.
+    if ((vinQuery || "").trim().length >= 2) setVinOpen(true);
   };
 
   const handleProfileClick = () => {
@@ -293,16 +294,16 @@ const Header1 = ({ className = "" }) => {
               />
               <input
                 className={styles.searchByVin}
-                placeholder={lang === "ru" ? "VIN или номер лота" : "VIN or lot number"}
+                placeholder={lang === "ru" ? "Поиск авто, например Audi" : "Search e.g. Audi"}
                 type="text"
                 value={vinQuery}
                 onChange={(e) => { setVinQuery(e.target.value); setVinOpen(true); }}
                 onFocus={() => setVinOpen(true)}
                 autoComplete="off"
-                data-testid="header-vin-input"
+                data-testid="header-car-search-input"
               />
             </div>
-            <VinSearchDropdown
+            <CarSearchDropdown
               query={vinQuery}
               open={vinOpen}
               onClose={() => setVinOpen(false)}
